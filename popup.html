@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>🚀 Gelişmiş İndirme Yöneticisi V3.0</title>
+    <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="themes.css">
+</head>
+<body class="theme-light">
+    <div class="app-container">
+        <!-- 🎨 Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>🚀 İndirme Yöneticisi</h1>
+                <div class="version-badge">V3.0 ULTIMATE</div>
+            </div>
+            <div class="header-right">
+                <div class="theme-switcher">
+                    <button id="theme-toggle" class="btn btn-icon" title="Tema Değiştir">🎨</button>
+                </div>
+                <div class="stats" id="download-stats">
+                    Yükleniyor...
+                </div>
+                <button id="clear-all-btn" class="btn btn-danger">🗑️ Temizle</button>
+            </div>
+        </div>
+        
+        <!-- 📊 Quick Stats Bar -->
+        <div class="quick-stats">
+            <div class="stat-item">
+                <span class="stat-icon">📥</span>
+                <span class="stat-value" id="active-count">0</span>
+                <span class="stat-label">Aktif</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">✅</span>
+                <span class="stat-value" id="completed-count">0</span>
+                <span class="stat-label">Tamamlanan</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⏰</span>
+                <span class="stat-value" id="scheduled-count">0</span>
+                <span class="stat-label">Zamanlanmış</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">💾</span>
+                <span class="stat-value" id="total-size">0 MB</span>
+                <span class="stat-label">Toplam</span>
+            </div>
+        </div>
+        
+        <!-- 🎯 Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="downloads">📥 İndirmeler</button>
+            <button class="tab" data-tab="analytics">📊 Analytics</button>
+            <button class="tab" data-tab="tools">🛠️ Araçlar</button>
+            <button class="tab" data-tab="security">🛡️ Güvenlik</button>
+            <button class="tab" data-tab="settings">⚙️ Ayarlar</button>
+        </div>
+        
+        <!-- 📋 Tab Content -->
+        <div class="tab-content">
+            <!-- 📥 İndirmeler Sekmesi -->
+            <div id="downloads-tab" class="tab-pane active">
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="🔍 İndirmelerde ara...">
+                        <button id="search-clear">✕</button>
+                    </div>
+                    <div class="filters">
+                        <select id="filter-status">
+                            <option value="">🎯 Tüm Durumlar</option>
+                            <option value="in_progress">📥 Devam Eden</option>
+                            <option value="complete">✅ Tamamlanmış</option>
+                            <option value="interrupted">❌ Hatalı</option>
+                        </select>
+                        <select id="filter-category">
+                            <option value="">📂 Tüm Kategoriler</option>
+                            <option value="image">🖼️ Resimler</option>
+                            <option value="video">🎬 Videolar</option>
+                            <option value="audio">🎵 Müzik</option>
+                            <option value="document">📄 Belgeler</option>
+                            <option value="archive">📦 Arşivler</option>
+                            <option value="software">💿 Yazılım</option>
+                        </select>
+                        <select id="filter-sort">
+                            <option value="time">⏰ Tarih (En Yeni)</option>
+                            <option value="name">🔤 İsim (A-Z)</option>
+                            <option value="size">📏 Boyut (Büyük→Küçük)</option>
+                            <option value="speed">⚡ Hız (Hızlı→Yavaş)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="download-list-container">
+                    <div id="download-list" class="download-list">
+                        <div class="loading-message">🔄 Yükleniyor...</div>
+                    </div>
+                </div>
+                
+                <!-- 🎮 Bulk Actions -->
+                <div class="bulk-actions">
+                    <button id="select-all-btn" class="btn btn-secondary">☑️ Tümünü Seç</button>
+                    <button id="pause-selected-btn" class="btn btn-warning">⏸️ Seçilenleri Duraklat</button>
+                    <button id="resume-selected-btn" class="btn btn-success">▶️ Seçilenleri Devam Ettir</button>
+                    <button id="cancel-selected-btn" class="btn btn-danger">🗑️ Seçilenleri İptal Et</button>
+                </div>
+            </div>
+            
+            <!-- 📊 Analytics Sekmesi -->
+            <div id="analytics-tab" class="tab-pane">
+                <div class="analytics-container">
+                    <h2>📊 Detaylı İstatistikler</h2>
+                    
+                    <!-- 📈 Summary Stats -->
+                    <div class="stats-summary">
+                        <div class="stat-box">
+                            <div class="stat-icon">📥</div>
+                            <div class="stat-value" id="total-downloads-stat">0</div>
+                            <div class="stat-label">Toplam İndirme</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">💾</div>
+                            <div class="stat-value" id="total-size-stat">0 MB</div>
+                            <div class="stat-label">Toplam Boyut</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-value" id="avg-speed-stat">0 KB/s</div>
+                            <div class="stat-label">Ortalama Hız</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-value" id="success-rate-stat">0%</div>
+                            <div class="stat-label">Başarı Oranı</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 📊 Charts -->
+                    <div class="charts-container">
+                        <div class="chart-box">
+                            <h3>📈 Günlük İndirme Trendi</h3>
+                            <canvas id="daily-chart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="chart-box">
+                            <h3>🕐 Saatlik Dağılım</h3>
+                            <canvas id="hourly-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 🎨 Category Distribution -->
+                    <div class="category-stats">
+                        <h3>📂 Kategori Dağılımı</h3>
+                        <div id="category-chart-container">
+                            <canvas id="category-chart" width="300" height="300"></canvas>
+                        </div>
+                        <div id="category-list" class="category-grid"></div>
+                    </div>
+                    
+                    <!-- 🏆 Top Downloads -->
+                    <div class="top-downloads">
+                        <h3>🏆 En Çok İndirilen Dosya Türleri</h3>
+                        <div id="top-downloads-list"></div>
+                    </div>
+                    
+                    <!-- 📤 Export Options -->
+                    <div class="export-section">
+                        <h3>📤 Veri Export</h3>
+                        <div class="export-options">
+                            <button id="export-json-btn" class="btn">📄 JSON Export</button>
+                            <button id="export-csv-btn" class="btn">📊 CSV Export</button>
+                            <button id="export-full-btn" class="btn">💾 Tam Export</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🛠️ Araçlar Sekmesi -->
+            <div id="tools-tab" class="tab-pane">
+                <div class="tools-container">
+                    <h2>🛠️ Gelişmiş Araçlar</h2>
+                    
+                    <!-- 🚀 Manuel İndirme -->
+                    <div class="tool-section">
+                        <h3>🚀 Manuel İndirme</h3>
+                        <div class="manual-download">
+                            <input type="url" id="manual-url" placeholder="🔗 İndirme URL'si girin...">
+                            <input type="text" id="manual-filename" placeholder="📝 Dosya adı (opsiyonel)">
+                            <div class="download-options">
+                                <label><input type="checkbox" id="manual-save-as"> 💾 Farklı Kaydet</label>
+                                <label><input type="checkbox" id="manual-smart-naming" checked> 🧠 Akıllı Adlandırma</label>
+                            </div>
+                            <button id="start-download-btn" class="btn btn-primary">🚀 İndirmeyi Başlat</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 📦 Toplu İndirme -->
+                    <div class="tool-section">
+                        <h3>📦 Toplu İndirme</h3>
+                        <div class="batch-download">
+                            <textarea id="batch-urls" placeholder="🔗 Her satıra bir URL yazın...&#10;https://example.com/file1.zip&#10;https://example.com/file2.pdf" rows="5"></textarea>
+                            <div class="batch-options">
+                                <label>⚡ Eşzamanlı İndirme: <input type="number" id="batch-concurrent" min="1" max="10" value="3"></label>
+                                <label><input type="checkbox" id="batch-smart-naming" checked> 🧠 Akıllı Adlandırma</label>
+                            </div>
+                            <button id="batch-download-btn" class="btn btn-primary">📦 Toplu İndirme Başlat</button>
+                        </div>
+                    </div>
+                    
+                    <!-- ⏰ Zamanlanmış İndirme -->
+                    <div class="tool-section">
+                        <h3>⏰ Zamanlanmış İndirme</h3>
+                        <div class="scheduled-download">
+                            <input type="url" id="scheduled-url" placeholder="🔗 İndirme URL'si...">
+                            <input type="text" id="scheduled-filename" placeholder="📝 Dosya adı (opsiyonel)">
+                            <input type="datetime-local" id="schedule-time">
+                            <button id="schedule-download-btn" class="btn btn-primary">⏰ Zamanla</button>
+                        </div>
+                        
+                        <!-- Zamanlanmış İndirmeler Listesi -->
+                        <div class="scheduled-list">
+                            <h4>📅 Zamanlanmış İndirmeler</h4>
+                            <div id="scheduled-downloads-list"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 🔗 Link Harvester -->
+                    <div class="tool-section">
+                        <h3>🔗 Link Toplayıcı</h3>
+                        <div class="link-harvester">
+                            <input type="url" id="harvest-url" placeholder="🌐 Sayfa URL'si girin...">
+                            <div class="harvest-options">
+                                <label><input type="checkbox" id="harvest-images" checked> 🖼️ Resimler</label>
+                                <label><input type="checkbox" id="harvest-videos" checked> 🎬 Videolar</label>
+                                <label><input type="checkbox" id="harvest-documents" checked> 📄 Belgeler</label>
+                                <label><input type="checkbox" id="harvest-archives" checked> 📦 Arşivler</label>
+                            </div>
+                            <button id="harvest-links-btn" class="btn btn-primary">🔗 Linkleri Topla</button>
+                            <div id="harvested-links" class="harvested-links"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 📱 QR Code Generator -->
+                    <div class="tool-section">
+                        <h3>📱 QR Kod Oluşturucu</h3>
+                        <div class="qr-generator">
+                            <input type="url" id="qr-url" placeholder="🔗 URL girin...">
+                            <button id="generate-qr-btn" class="btn btn-primary">📱 QR Kod Oluştur</button>
+                            <div id="qr-code-display"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 🔍 Dosya Arama -->
+                    <div class="tool-section">
+                        <h3>🔍 Gelişmiş Arama</h3>
+                        <div class="advanced-search">
+                            <input type="text" id="search-query" placeholder="🔍 Arama terimi...">
+                            <div class="search-filters">
+                                <select id="search-category">
+                                    <option value="">Tüm Kategoriler</option>
+                                    <option value="image">🖼️ Resimler</option>
+                                    <option value="video">🎬 Videolar</option>
+                                    <option value="audio">🎵 Müzik</option>
+                                    <option value="document">📄 Belgeler</option>
+                                </select>
+                                <input type="date" id="search-date-from" title="Başlangıç Tarihi">
+                                <input type="date" id="search-date-to" title="Bitiş Tarihi">
+                            </div>
+                            <button id="advanced-search-btn" class="btn btn-primary">🔍 Ara</button>
+                            <div id="search-results"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 🛡️ Güvenlik Sekmesi -->
+            <div id="security-tab" class="tab-pane">
+                <div class="security-container">
+                    <h2>🛡️ Güvenlik & Gizlilik</h2>
+                    
+                    <!-- 🚫 Blacklist -->
+                    <div class="security-section">
+                        <h3>🚫 Yasaklı Domain Listesi</h3>
+                        <div class="domain-manager">
+                            <input type="text" id="blacklist-domain" placeholder="🌐 Domain adı (örn: example.com)">
+                            <button id="add-blacklist-btn" class="btn btn-danger">🚫 Yasakla</button>
+                        </div>
+                        <div id="blacklist-domains" class="domain-list"></div>
+                    </div>
+                    
+                    <!-- ✅ Whitelist -->
+                    <div class="security-section">
+                        <h3>✅ İzin Verilen Domain Listesi</h3>
+                        <div class="domain-manager">
+                            <input type="text" id="whitelist-domain" placeholder="🌐 Domain adı (örn: example.com)">
+                            <button id="add-whitelist-btn" class="btn btn-success">✅ İzin Ver</button>
+                        </div>
+                        <div id="whitelist-domains" class="domain-list"></div>
+                    </div>
+                    
+                    <!-- 🔐 Güvenlik Ayarları -->
+                    <div class="security-section">
+                        <h3>🔐 Güvenlik Ayarları</h3>
+                        <div class="security-options">
+                            <label><input type="checkbox" id="enable-blacklist" checked> 🚫 Blacklist Kontrolü</label>
+                            <label><input type="checkbox" id="enable-whitelist"> ✅ Whitelist Kontrolü</label>
+                            <label><input type="checkbox" id="enable-duplicate-detection" checked> 🔄 Duplicate Detection</label>
+                            <label><input type="checkbox" id="enable-virus-scan"> 🛡️ Virüs Tarama</label>
+                            <label><input type="checkbox" id="enable-hash-verification"> 🔐 Hash Doğrulama</label>
+                            <label><input type="checkbox" id="enable-privacy-mode"> 👤 Gizlilik Modu</label>
+                        </div>
+                    </div>
+                    
+                    <!-- 📊 Güvenlik İstatistikleri -->
+                    <div class="security-section">
+                        <h3>📊 Güvenlik İstatistikleri</h3>
+                        <div class="security-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="blocked-downloads">0</span>
+                                <span class="stat-label">Engellenen İndirme</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="duplicate-prevented">0</span>
+                                <span class="stat-label">Önlenen Duplicate</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="virus-detected">0</span>
+                                <span class="stat-label">Tespit Edilen Virüs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ⚙️ Ayarlar Sekmesi -->
+            <div id="settings-tab" class="tab-pane">
+                <div class="settings-container">
+                    <h2>⚙️ Gelişmiş Ayarlar</h2>
+                    
+                    <!-- 🎨 Tema Ayarları -->
+                    <div class="settings-section">
+                        <h3>🎨 Tema & Görünüm</h3>
+                        <div class="theme-options">
+                            <label><input type="radio" name="theme" value="light" checked> ☀️ Açık Tema</label>
+                            <label><input type="radio" name="theme" value="dark"> 🌙 Koyu Tema</label>
+                            <label><input type="radio" name="theme" value="blue"> 🔵 Mavi Tema</label>
+                        </div>
+                    </div>
+                    
+                    <!-- 🔔 Bildirim Ayarları -->
+                    <div class="settings-section">
+                        <h3>🔔 Bildirimler</h3>
+                        <div class="notification-options">
+                            <label><input type="checkbox" id="notify-completion" checked> ✅ Tamamlanma Bildirimleri</label>
+                            <label><input type="checkbox" id="notify-errors" checked> ❌ Hata Bildirimleri</label>
+                            <label><input type="checkbox" id="notify-speed"> ⚡ Hız Uyarıları</label>
+                            <label><input type="checkbox" id="notify-sounds" checked> 🔊 Ses Bildirimleri</label>
+                            <label><input type="checkbox" id="notify-email"> 📧 Email Bildirimleri</label>
+                            <label><input type="checkbox" id="notify-webhook"> 🔗 Webhook Bildirimleri</label>
+                        </div>
+                    </div>
+                    
+                    <!-- 🚀 İndirme Ayarları -->
+                    <div class="settings-section">
+                        <h3>🚀 İndirme Yöneticisi</h3>
+                        <div class="manager-options">
+                            <label><input type="checkbox" id="enable-download-manager" checked> 🚀 Akıllı İndirme Yöneticisi</label>
+                            <label><input type="checkbox" id="show-page-widgets" checked> 📱 Sayfa Widget'ları</label>
+                            <label><input type="checkbox" id="auto-start-downloads" checked> ⚡ Otomatik Başlatma</label>
+                            <label><input type="checkbox" id="smart-scheduling" checked> 🧠 Akıllı Zamanlama</label>
+                        </div>
+                        <div class="manager-settings">
+                            <label>⚡ Maksimum Eşzamanlı İndirme: <input type="number" id="max-concurrent" min="1" max="20" value="3"></label>
+                            <label>🔄 Otomatik Yeniden Deneme: <input type="number" id="retry-count" min="0" max="10" value="3"></label>
+                            <label>⏱️ Timeout (saniye): <input type="number" id="timeout-seconds" min="10" max="300" value="30"></label>
+                        </div>
+                    </div>
+                    
+                    <!-- 🧠 Otomasyon Ayarları -->
+                    <div class="settings-section">
+                        <h3>🧠 Otomasyon & AI</h3>
+                        <div class="automation-options">
+                            <label><input type="checkbox" id="smart-naming" checked> 🏷️ Akıllı Dosya Adlandırma</label>
+                            <label><input type="checkbox" id="auto-tagging" checked> 🏷️ Otomatik Etiketleme</label>
+                            <label><input type="checkbox" id="smart-foldering" checked> 📂 Akıllı Klasörleme</label>
+                            <label><input type="checkbox" id="predictive-analytics" checked> 📊 Tahmine Dayalı Analitik</label>
+                        </div>
+                    </div>
+                    
+                    <!-- 🔧 Gelişmiş Ayarlar -->
+                    <div class="settings-section">
+                        <h3>🔧 Gelişmiş Ayarlar</h3>
+                        <div class="advanced-options">
+                            <label>🌐 Bant Genişliği Sınırı (KB/s): <input type="number" id="bandwidth-limit" min="0" placeholder="Sınırsız"></label>
+                            <label>📦 Chunk Boyutu (MB): <input type="number" id="chunk-size" min="1" max="100" value="1"></label>
+                            <label>🤖 User Agent: 
+                                <select id="user-agent">
+                                    <option value="default">Varsayılan</option>
+                                    <option value="chrome">Chrome</option>
+                                    <option value="firefox">Firefox</option>
+                                    <option value="safari">Safari</option>
+                                    <option value="custom">Özel</option>
+                                </select>
+                            </label>
+                            <input type="text" id="custom-user-agent" placeholder="Özel User Agent..." style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <!-- 💾 Veri Yönetimi -->
+                    <div class="settings-section">
+                        <h3>💾 Veri Yönetimi</h3>
+                        <div class="data-management">
+                            <button id="clear-history-btn" class="btn btn-warning">🗑️ Geçmişi Temizle</button>
+                            <button id="clear-analytics-btn" class="btn btn-warning">📊 Analytics Temizle</button>
+                            <button id="reset-settings-btn" class="btn btn-danger">🔄 Ayarları Sıfırla</button>
+                            <button id="import-data-btn" class="btn btn-primary">📥 Veri Import</button>
+                            <input type="file" id="import-file" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 🎵 Audio for notifications -->
+    <audio id="notification-sound" preload="auto">
+        <source src="sounds/notification.mp3" type="audio/mpeg">
+        <source src="sounds/notification.ogg" type="audio/ogg">
+    </audio>
+    
+    <!-- 📊 Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

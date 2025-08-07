@@ -1,0 +1,371 @@
+/* 🎨 Gelişmiş Tema Sistemi - V3.0 ULTIMATE */
+
+/* 🌟 Base Variables */
+:root {
+    --transition-speed: 0.3s;
+    --border-radius: 8px;
+    --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.2);
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ☀️ Light Theme */
+.theme-light {
+    --primary-color: #4CAF50;
+    --primary-hover: #45a049;
+    --secondary-color: #2196F3;
+    --secondary-hover: #1976D2;
+    --success-color: #4CAF50;
+    --warning-color: #FF9800;
+    --error-color: #f44336;
+    --info-color: #2196F3;
+    
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --bg-hover: #f0f0f0;
+    
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #adb5bd;
+    --text-inverse: #ffffff;
+    
+    --border-color: #dee2e6;
+    --border-hover: #adb5bd;
+    
+    --gradient-primary: linear-gradient(135deg, #4CAF50, #45a049);
+    --gradient-secondary: linear-gradient(135deg, #2196F3, #1976D2);
+}
+
+/* 🌙 Dark Theme */
+.theme-dark {
+    --primary-color: #66BB6A;
+    --primary-hover: #4CAF50;
+    --secondary-color: #42A5F5;
+    --secondary-hover: #2196F3;
+    --success-color: #66BB6A;
+    --warning-color: #FFB74D;
+    --error-color: #EF5350;
+    --info-color: #42A5F5;
+    
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-tertiary: #2d2d2d;
+    --bg-hover: #3d3d3d;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #666666;
+    --text-inverse: #121212;
+    
+    --border-color: #404040;
+    --border-hover: #666666;
+    
+    --gradient-primary: linear-gradient(135deg, #66BB6A, #4CAF50);
+    --gradient-secondary: linear-gradient(135deg, #42A5F5, #2196F3);
+}
+
+/* 🔵 Blue Theme */
+.theme-blue {
+    --primary-color: #2196F3;
+    --primary-hover: #1976D2;
+    --secondary-color: #03DAC6;
+    --secondary-hover: #00BCD4;
+    --success-color: #00E676;
+    --warning-color: #FFD54F;
+    --error-color: #FF5252;
+    --info-color: #40C4FF;
+    
+    --bg-primary: #0D47A1;
+    --bg-secondary: #1565C0;
+    --bg-tertiary: #1976D2;
+    --bg-hover: #1E88E5;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #B3E5FC;
+    --text-muted: #81D4FA;
+    --text-inverse: #0D47A1;
+    
+    --border-color: #42A5F5;
+    --border-hover: #64B5F6;
+    
+    --gradient-primary: linear-gradient(135deg, #2196F3, #1976D2);
+    --gradient-secondary: linear-gradient(135deg, #03DAC6, #00BCD4);
+}
+
+/* 🎯 Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    transition: all var(--transition-speed) ease;
+    min-width: 450px;
+    max-width: 600px;
+}
+
+/* 📱 Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: var(--border-radius);
+    transition: background var(--transition-speed) ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+/* 🎨 Animation Classes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+/* 🎯 Utility Classes */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.d-none { display: none !important; }
+.d-block { display: block !important; }
+.d-flex { display: flex !important; }
+.d-inline-flex { display: inline-flex !important; }
+
+.flex-column { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.align-center { align-items: center; }
+
+.m-0 { margin: 0 !important; }
+.m-1 { margin: 4px !important; }
+.m-2 { margin: 8px !important; }
+.m-3 { margin: 12px !important; }
+
+.p-0 { padding: 0 !important; }
+.p-1 { padding: 4px !important; }
+.p-2 { padding: 8px !important; }
+.p-3 { padding: 12px !important; }
+
+.w-100 { width: 100% !important; }
+.h-100 { height: 100% !important; }
+
+/* 🎨 Status Colors */
+.status-complete { color: var(--success-color) !important; }
+.status-progress { color: var(--info-color) !important; }
+.status-error { color: var(--error-color) !important; }
+.status-paused { color: var(--warning-color) !important; }
+
+.bg-success { background-color: var(--success-color) !important; }
+.bg-warning { background-color: var(--warning-color) !important; }
+.bg-error { background-color: var(--error-color) !important; }
+.bg-info { background-color: var(--info-color) !important; }
+
+/* 🎯 Priority Colors */
+.priority-high { 
+    color: var(--error-color);
+    font-weight: bold;
+}
+
+.priority-normal { 
+    color: var(--info-color);
+}
+
+.priority-low { 
+    color: var(--text-muted);
+}
+
+/* 🎨 Gradient Backgrounds */
+.gradient-primary {
+    background: var(--gradient-primary);
+    color: var(--text-inverse);
+}
+
+.gradient-secondary {
+    background: var(--gradient-secondary);
+    color: var(--text-inverse);
+}
+
+/* 🌟 Glow Effects */
+.glow-primary {
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+}
+
+.glow-secondary {
+    box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+}
+
+.glow-success {
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+}
+
+.glow-error {
+    box-shadow: 0 0 20px rgba(244, 67, 54, 0.4);
+}
+
+/* 🎯 Interactive Elements */
+.interactive {
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+}
+
+.interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.interactive:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-light);
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 480px) {
+    body {
+        min-width: 320px;
+        font-size: 14px;
+    }
+    
+    .app-container {
+        padding: 8px;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+    }
+    
+    .quick-stats {
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        min-width: 80px;
+        margin: 2px;
+    }
+    
+    .tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .tab {
+        min-width: 80px;
+        font-size: 12px;
+    }
+}
+
+/* 🎨 Print Styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    .download-item {
+        break-inside: avoid;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+}
+
+/* 🌟 High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-primary: #000000;
+        --bg-primary: #ffffff;
+    }
+    
+    .theme-dark {
+        --border-color: #ffffff;
+        --text-primary: #ffffff;
+        --bg-primary: #000000;
+    }
+}
+
+/* 🎯 Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 🎨 Focus Styles */
+*:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+}
+
+/* 🌟 Selection Styles */
+::selection {
+    background: var(--primary-color);
+    color: var(--text-inverse);
+}
+
+::-moz-selection {
+    background: var(--primary-color);
+    color: var(--text-inverse);
+}

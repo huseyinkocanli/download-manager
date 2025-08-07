@@ -1,0 +1,294 @@
+.download-widget-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 99999999;
+    pointer-events: none;
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.download-widget-container::-webkit-scrollbar {
+    display: none;
+}
+
+.download-widget {
+    pointer-events: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    width: 380px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: slideInRight 0.4s ease-out;
+    border: 1px solid rgba(86, 115, 206, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Öncelik sınıfları */
+.download-widget.priority-high {
+    border-left: 4px solid #dc3545;
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.2);
+}
+
+.download-widget.priority-normal {
+    border-left: 4px solid #5673CE;
+}
+
+.download-widget.priority-low {
+    border-left: 4px solid #6c757d;
+    opacity: 0.9;
+}
+
+/* Durum sınıfları */
+.download-widget.status-active {
+    border-left-color: #28a745;
+}
+
+.download-widget.status-complete {
+    border-left-color: #28a745;
+    background: linear-gradient(135deg, #d4edda 0%, #ffffff 100%);
+}
+
+.download-widget.status-error {
+    border-left-color: #dc3545;
+    background: linear-gradient(135deg, #f8d7da 0%, #ffffff 100%);
+}
+
+.download-widget.status-paused {
+    border-left-color: #ffc107;
+    background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+}
+
+.download-widget.hiding {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+.widget-header {
+    background: linear-gradient(135deg, #505eae 0%, #5673CE 100%);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.widget-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.widget-header:hover::before {
+    left: 100%;
+}
+
+.widget-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.widget-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.widget-time {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.widget-content {
+    padding: 16px;
+}
+
+.file-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.file-category {
+    background: #e9ecef;
+    color: #495057;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.download-speed {
+    font-size: 11px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.retry-count {
+    font-size: 10px;
+    color: #fd7e14;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.widget-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.widget-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.file-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.filename {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+    color: #333;
+}
+
+.file-size {
+    color: #666;
+    font-size: 12px;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5673CE 0%, #7386FF 100%);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    min-width: 45px;
+    text-align: right;
+}
+
+.widget-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.priority-select {
+    padding: 4px 8px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 11px;
+    background: white;
+    outline: none;
+    cursor: pointer;
+    min-width: 70px;
+    transition: all 0.2s;
+}
+
+.priority-select:focus {
+    border-color: #5673CE;
+    box-shadow: 0 0 0 2px rgba(86, 115, 206, 0.2);
+}
+
+.widget-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.widget-actions button:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.widget-status {
+    padding: 0 15px 10px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+@keyframes slideInRight {
+    from { 
+        transform: translateX(120%) scale(0.8); 
+        opacity: 0; 
+    }
+    to { 
+        transform: translateX(0) scale(1); 
+        opacity: 1; 
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeOut {
+    from { 
+        opacity: 1; 
+    }
+    to { 
+        opacity: 0;
+        transform: translateY(20px) scale(0.95); 
+    }
+}
